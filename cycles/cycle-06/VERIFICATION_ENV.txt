@@ -1,0 +1,5 @@
+Python 3.14.6
+sympy 1.14.0 (installed; used only by es_type1_crosscheck.py for exact factorisation)
+exact_probe.py: .agents/skills/exact-verification/scripts/exact_probe.py
+Run date (UTC): 2026-11-29
+Web search integration: HTTP 402 (quota) - literature check used direct page fetches
