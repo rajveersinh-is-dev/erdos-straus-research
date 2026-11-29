@@ -2,6 +2,11 @@
 
 Persistent, append-only. Newest entry at top. Status vocabulary and prohibitions: see INTEGRITY_POLICY.md.
 
+## 2026-11-29 — Standing schedule change: continuous cycles
+
+- User correction: run research cycles continuously instead of hourly. OpenBot's shortest allowed routine interval is 3 minutes, so the active `Research cycle` routine now fires every 3 minutes (anchor 2026-11-29T07:31:11Z; next run 07:34:11Z, 13:04 IST). An intervening request for 20 minutes was superseded before being applied.
+- The routine's instruction, policies and the single-Erdos-Straus-repo rule are unchanged. The paused Weekly lab heartbeat stays paused.
+
 ## 2026-11-29 — Standing rule change: one Erdős–Straus repo only
 
 - User correction: for everything in Erdős–Straus, make one repo only and store everything there. This overrides the per-cycle repo rule for that candidate only. Other candidates keep one private repo per verified cycle, named kebab-case problem slug + UTC timestamp.
