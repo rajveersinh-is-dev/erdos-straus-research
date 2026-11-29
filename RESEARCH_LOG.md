@@ -2,6 +2,32 @@
 
 Persistent, append-only. Newest entry at top. Status vocabulary and prohibitions: see INTEGRITY_POLICY.md.
 
+## 2026-11-29 — Cycle 10 (no new verified content; no repo)
+
+- Three candidate extensions were examined and dropped on feasibility grounds; none was attempted as a claim and no repo was created.
+- Erdos-Straus: extending the independent divisor-based exact check from n <= 20000 to n <= 100000 was rejected as heavy compute. The solver loops over roughly n/2 values of x per n and factors b exactly, so the cost scales about 25x the cycle-04 run. The single consolidated repo already holds the 20000 verification; no new result is claimed.
+- Giuga: classifying five-prime Giuga numbers was rejected because the integrality equation for k=5 leads to a three-variable Diophantine equation requiring non-short case analysis; it does not fit the standing short-proof policy. The only known five-prime entry, 66198, remains a fact from the literature, not a lab result.
+- Erdos-Straus identities: no further small non-classical family identified after cycles 03, 05 and 06; skipped, not refuted.
+- No failed check, no fabricated result. `INDEX.md` records the skip; no new private repo was created.
+
+## 2026-11-29 — Cycle 09 (at-most-four-prime Giuga classification proved, novelty none)
+
+- Candidate advanced: Giuga (secondary). Erdős–Straus not advanced; no heavy compute or formalisation.
+- Claim G4 proved: the only Giuga numbers with at most four distinct prime factors are 30, 858 and 1722. Lemma I: for squarefree n with prime divisors p_i, sum 1/p_i - 1/n is an integer iff the Giuga congruences hold; referee strengthened this by showing integrality itself forces squarefreeness. Lemma II: for k <= 4 the integer is exactly 1. k=3 forces p=2,q=3,r=5; k=4 forces p=2,q=3 and (r-6)(s-6)=35, giving (r,s)=(7,41) and (11,13). Full proof in `cycles/cycle-09/VERIFICATION.md`.
+- Exact checks via `scripts/giuga_four_prime_predicate.py` (Python int and Fraction, Python 3.14.6): classification implication on n=2..200000 (199,999 points, 0 failures); integrality equivalence on squarefree 2..4-prime n in 2..20000 (19,999 points, 0 failures). Outputs in `cycles/cycle-09/`.
+- Literature: Wikipedia "Giuga number" (fetched 2026-11-29) says its list is complete for numbers with 8 or fewer prime factors; its only entries with at most four primes are 30, 858, 1722. Referee also cited OEIS A007850 comments (Sondow 2014 characterization) and Borwein et al. 1996; primary papers not read. Novelty: none.
+- Blind adversarial review: six objections — four rebutted, one accepted as a limit of finite evidence, one sustained on novelty but rebutted on truth; zero sustained correctness objections. Referee independently brute-forced 4 <= n <= 300000 (30, 858, 1722, 66198; only first three in domain). Recorded in `cycles/cycle-09/ADVERSARIAL.md`.
+- New private repo created: https://github.com/rajveersinh-is-dev/giuga-four-prime-20261129T0739Z. Conjecture status unchanged: open. No publication, submission or public release.
+
+## 2026-11-29 — Cycle 08 (three-prime Giuga uniqueness proved, novelty none)
+
+- Candidate advanced: Giuga (secondary). Erdős–Straus not advanced (no further small non-classical case); no heavy compute or formalisation.
+- Claim G3 proved: if n = p*q*r with distinct primes p < q < r is Giuga, then (p,q,r) = (2,3,5), n = 30. Steps: pq-1 = k r with 1 <= k < p; q | p+k forces k = q-p; (q-p)(qr-1) = p q^2 - 2q + p forces p | 2q, so p = 2; then k <= p-1 gives q = 3, r = 5. The blind referee supplied the sharper final step (lab's original allowed q=5, same n). Full proof in `cycles/cycle-08/VERIFICATION.md`.
+- Exact checks via `scripts/giuga_three_prime_predicate.py` (Python int only, Python 3.14.6): implication on n=2..200000 (199,999 points, 0 failures) and derived pair constraint on 10,000 decoded pairs, 0 failures. First run failed with `ModuleNotFoundError` (probe loads predicates by file path); fixed by inserting the predicate directory into `sys.path`, rerun passed; failure recorded. SymPy 1.14.0 gave 0 for the step-3 algebra. Outputs in `cycles/cycle-08/`.
+- Literature: direct fetches of Wikipedia "Giuga number" and MathWorld "Giuga Number". Wikipedia says the known list is complete for numbers with 8 or fewer prime factors and its only three-factor entry is 30 = 2*3*5; referee drew the same conclusion and downgraded the initial `novelty unresolved` classification to **none**. Primary papers (Borwein et al. 1996; Butske et al. 2000) not read; no specific theorem citation claimed.
+- Blind adversarial review: six objections — three rebutted, one sustained against the finite evidence only, two accepted as limits; zero sustained against correctness. Referee independently brute-forced squarefree pqr <= 2,000,000 and swept p,q <= 20000; only (2,3,5) in both. Recorded in `cycles/cycle-08/ADVERSARIAL.md`.
+- New private repo created: https://github.com/rajveersinh-is-dev/giuga-three-prime-20261129T0734Z. Conjecture status unchanged: open. No publication, submission or public release.
+
 ## 2026-11-29 — Standing schedule change: continuous cycles
 
 - User correction: run research cycles continuously instead of hourly. OpenBot's shortest allowed routine interval is 3 minutes, so the active `Research cycle` routine now fires every 3 minutes (anchor 2026-11-29T07:31:11Z; next run 07:34:11Z, 13:04 IST). An intervening request for 20 minutes was superseded before being applied.
