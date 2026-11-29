@@ -80,3 +80,13 @@ objections and outcomes are in `ADVERSARIAL.md`.
 - No new identity found. No formalisation, peer review, submission, preprint
   or public release.
 - Inherited failed checks remain on record in `proofs/es-identity-v001.md`.
+
+## Post-review correction (2026-11-29)
+
+A late blind reviewer objected that the identity-B triple as written above,
+`(n, (n+1)/3, n(n+1)/3)`, is not in the claimed order x <= y <= z, since
+`(n+1)/3 < n` for every n >= 2. The objection is sustained against the
+*statement*: the correctly ordered triple is
+`((n+1)/3, n, n(n+1)/3)`. The arithmetic and all stored exact-probe outputs
+are unaffected — the predicate compares exact rationals and does not require
+ordering. See `ADVERSARIAL_ADDENDUM.md` for the full objection record.
